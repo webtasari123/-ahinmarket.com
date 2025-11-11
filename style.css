@@ -1,0 +1,210 @@
+/* ======================= */
+/* GENEL AYARLAR */
+/* ======================= */
+
+/* Tüm elemanlar için margin/padding sıfırla ve kutu modelini standardize et */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; /* genişlik ve padding hesaplamasını kolaylaştırır */
+    font-family: "Poppins", sans-serif; /* modern bir yazı tipi */
+    scroll-behavior: smooth; /* kaydırmalarda yumuşak geçiş */
+}
+
+body {
+    background: #f5f5f5; /* sayfa arka planı açık gri */
+    color: #333; /* metin rengi */
+}
+
+/* ======================= */
+/* KAYAN YAZI ÜST BAR */
+/* ======================= */
+.top-bar {
+    background: #614608; /* sarı renkli şerit */
+    color: #fff; /* metin rengi beyaz */
+    padding: 8px 0; /* dikey boşluk */
+    text-align: center; /* ortala */
+    font-weight: bold; /* kalın yazı */
+    font-size: 16px; /* yazı boyutu */
+    letter-spacing: 0.5px; /* harf arası boşluk */
+    text-transform: uppercase; /* tüm harfleri büyük yap */
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1); /* hafif gölge */
+}
+
+/* ======================= */
+/* HEADER: LOGO + SOSYAL MEDYA */
+/* ======================= */
+.header {
+    display: flex; /* yatayda esnek düzen */
+    justify-content: space-between; /* logo ve ikonları sağ-sola ayır */
+    align-items: center; /* dikeyde ortala */
+    padding: 15px 8%; /* yatay ve dikey boşluk */
+    background: linear-gradient(135deg, #001f3f, #003366); /* gece mavisi gradient */
+    border-bottom: 2px solid #f9b000; /* alt çizgi sarı */
+    box-shadow: 0 4px 20px rgba(0,0,0,0.15); /* hafif gölge */
+    border-radius: 0 0 15px 15px; /* alt köşeler yuvarlak */
+}
+
+.logo img {
+    width: 140px; /* logo boyutu */
+    transition: transform 0.3s ease; /* hoverda animasyon */
+}
+
+.logo img:hover {
+    transform: scale(1.05); /* logoyu hafif büyüt */
+}
+
+/* ======================= */
+/* SOSYAL MEDYA İKONLARI */
+/* ======================= */
+.social-icons {
+    display: flex;
+    gap: 15px; /* kutular arası boşluk */
+}
+
+.social-box {
+    display: flex;
+    align-items: center;
+    gap: 8px; /* ikon ve yazı arası boşluk */
+    padding: 8px 12px;
+    border-radius: 10px;
+    background: #001f3f; /* gece mavisi arka plan */
+    color: #fff;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 14px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.social-box i {
+    font-size: 18px;
+}
+
+/* Hover efektleri: kutu hafif büyüsün ve gölge alsın */
+.social-box:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+}
+
+/* Her sosyal medya için özel renkler */
+.social-box.facebook { background: #023197; }
+.social-box.instagram { background: #ff7d95; }
+.social-box.whatsapp { background: #03c74b; }
+
+/* RESPONSIVE (mobilde alt alta diz) */
+@media (max-width: 768px) {
+    .social-icons {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .social-box {
+        width: 140px; /* kutu genişliği sabit */
+        justify-content: flex-start;
+    }
+}
+
+/* ======================= */
+/* MENÜ (NAVBAR) */
+/* ======================= */
+.navbar {
+    background: #ca8a00; /* menü sarı */
+    overflow-x: auto; /* yatayda kaydırılabilir */
+    white-space: nowrap; /* elemanları tek satırda tut */
+    border-bottom: 2px solid #e5a700; /* alt çizgi */
+    box-shadow: inset 0 -2px 8px rgba(10, 87, 14, 0.1); /* hafif gölge */
+    border-radius: 0 0 12px 12px; /* alt köşeler yuvarlak */
+}
+
+.navbar::-webkit-scrollbar {
+    height: 6px;
+}
+
+.navbar::-webkit-scrollbar-thumb {
+    background: #180505; /* kaydırma çubuğu rengi */
+    border-radius: 6px;
+}
+
+.navbar ul {
+    list-style: none; /* madde işareti yok */
+    display: flex; /* yatayda diz */
+    justify-content: flex-start; /* sola hizalı */
+    align-items: center; /* dikeyde ortala */
+    padding: 14px 8%; /* boşluk */
+    gap: 40px; /* menü elemanları arası boşluk */
+    width: max-content; /* içeriğe göre genişlik */
+}
+
+.navbar ul li a {
+    text-decoration: none; /* alt çizgi kaldır */
+    color: #4b0606;
+    font-weight: 600;
+    font-size: 15px;
+    letter-spacing: 0.5px;
+    position: relative;
+    transition: all 0.3s ease; /* hover animasyonu */
+}
+
+.navbar ul li a::after {
+    content: "";
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 0%;
+    height: 3px;
+    background: #fff;
+    border-radius: 2px;
+    transition: width 0.3s ease;
+}
+
+.navbar ul li a:hover::after {
+    width: 100%; /* hoverda alt çizgi genişler */
+}
+
+.navbar ul li a:hover {
+    color: #333; /* hoverda yazı rengi değişir */
+}
+
+/* ======================= */
+/* RESPONSIVE (MOBIL) */
+/* ======================= */
+@media (max-width: 768px) {
+    .header {
+        flex-direction: row;
+        justify-content: flex-start; /* sola hizalı */
+        align-items: center;
+        padding: 12px 5%;
+        gap: 12px; /* logo ve ikon arası yakın */
+    }
+
+    .logo img {
+        width: 200px;
+    }
+
+    /* Sosyal ikonlar kutucuk gibi ve logoya yakın */
+    .social-icons {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+        margin-left: 10px; /* logoya yakın */
+    }
+
+    .social-icons a::after {
+        left: 120%;
+        top: 50%;
+        transform: translateY(-50%) scale(0.9);
+    }
+
+    .navbar ul {
+        gap: 25px;
+        padding: 10px 5%;
+        justify-content: flex-start;
+    }
+
+    .navbar {
+        overflow-x: scroll;
+        scrollbar-width: thin;
+        border-radius: 0 0 8px 8px;
+        box-shadow: inset 0 -2px 5px rgba(0,0,0,0.1);
+    }
+}
